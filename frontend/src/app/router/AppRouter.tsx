@@ -6,6 +6,7 @@ import { PublicOnlyRoute } from "@/app/router/PublicOnlyRoute";
 import { routes } from "@/app/config/routes";
 import BrandManagement from "@/components/brands/BrandManagement";
 import { CartPage } from "@/features/cart/CartPage";
+import { CustomerAuthPage } from "@/features/account/CustomerAuthPage";
 import { CheckoutPage } from "@/features/checkout/CheckoutPage";
 import { OrderConfirmationPage } from "@/features/checkout/OrderConfirmationPage";
 import { PaymentPage } from "@/features/checkout/PaymentPage";
@@ -57,10 +58,15 @@ export function AppRoutes() {
           element={<OrderConfirmationPage />}
         />
         <Route path={routes.wishlist.slice(1)} element={<WishlistPage />} />
+        <Route
+          path={routes.login.slice(1)}
+          element={<CustomerAuthPage mode="login" />}
+        />
+        <Route
+          path={routes.register.slice(1)}
+          element={<CustomerAuthPage mode="register" />}
+        />
       </Route>
-
-      {/* Legacy login alias */}
-      <Route path="/login" element={<Navigate to="/admin/login" replace />} />
 
       {/* Public auth route */}
       <Route element={<PublicOnlyRoute />}>

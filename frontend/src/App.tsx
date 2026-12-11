@@ -16,6 +16,12 @@ export function StorefrontLayout() {
           <Link to="/products">Products</Link>
           <Link to="/wishlist">Wishlist</Link>
           <Link to="/cart">Cart</Link>
+          <Link className="site-auth-link" to="/login">
+            Login
+          </Link>
+          <Link className="site-auth-link site-auth-link--primary" to="/register">
+            Register
+          </Link>
           <Link to="/admin/login">Admin</Link>
         </nav>
         <span className="site-header__tagline">
