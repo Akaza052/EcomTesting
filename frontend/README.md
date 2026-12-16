@@ -1,43 +1,36 @@
-# Zecser Commerce Frontend – Storefront & Admin
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-React 19 · TypeScript · Vite · Tailwind CSS 4 · React Router · TanStack Query · React Hook Form + Zod · Zustand
+## Getting Started
 
-The single frontend includes the customer storefront and protected admin portal. Storefront pages: `/`, `/products`, `/products/:id`, `/cart`, `/checkout`, `/payment`, `/order-confirmation/:orderId`, `/wishlist`. Admin pages live under `/admin`, including dashboard, products, categories, brands, bulk upload, orders, customers, inventory and settings.
+First, run the development server:
 
-## Run
 ```bash
-npm install
-cp .env.example .env.local   # set VITE_USE_MOCK_API=true to run without the backend
-npm run dev                  # http://localhost:5173
-npm run typecheck && npm test && npm run build
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
 ```
-Run these commands from the `frontend` folder.
-Mock mode uses an in-browser fake API (`src/services/mock`). Demo coupons: `WELCOME10`, `FLAT200`, `FREESHIP`. PIN `999999` is non-deliverable. Reset with `localStorage.removeItem("zecser-mock-db")`.
 
-## Payments
-Only UPI (Google Pay, PhonePe, Paytm, UPI ID), Credit/Debit card and Cash on Delivery. Card number, expiry and CVV are entered in Razorpay's secure window, never in this app or sent to our API. Real availability of each option depends on the Razorpay account configuration.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-## API contract the backend must provide (base `VITE_API_URL`, cookies included)
-Money = INR rupees as numbers (except Razorpay `amount` in paise). Errors: `{ "error": { "code", "message" } }`; 401 sends the user to `/login`.
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-| Method | Path | Body → Response |
-|---|---|---|
-| GET | /cart | → Cart |
-| PATCH / DELETE | /cart/items/:itemId | `{quantity}` → Cart |
-| POST / DELETE | /cart/coupon | `{code}` → Cart |
-| POST | /checkout/summary | `{postalCode,state,shippingMethodId?}` → CheckoutSummary (shipping options, shipping, GST, totals, `serviceable`) |
-| POST | /checkout/orders | `{email,shippingAddress,billingAddress,shippingMethodId}` + `Idempotency-Key` → Order (PENDING) |
-| POST | /payments/razorpay/orders | `{orderId}` → `{keyId,razorpayOrderId,amount(paise),currency}` |
-| POST | /payments/razorpay/verify | `{orderId,razorpay_payment_id,razorpay_order_id,razorpay_signature}` → Order (server verifies signature) |
-| POST | /payments/razorpay/failure | `{orderId,reason}` → 204 |
-| POST | /payments/cod | `{orderId}` → Order (paymentMethod CASH_ON_DELIVERY, paymentStatus PENDING) |
-| GET | /orders/:id | → Order |
-| GET | /wishlist | → WishlistItem[] |
-| POST | /wishlist/items | `{productId,variantId?}` → WishlistItem |
-| DELETE | /wishlist/items/:id | → 204 |
-| POST | /wishlist/items/:id/move-to-cart | → 204 |
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-Types are in `src/types` and follow the unified Prisma schema field names (`grandTotal`, `discountTotal`, `PaymentStatus`, `PaymentMethod`…). The cart should be converted when payment is verified or COD is confirmed.
+## Learn More
 
-## Reusing in the full app
-`WishlistButton` (`features/account/components`) is a ready heart toggle for product cards. Route paths live in `src/app/config/routes.ts`.
+To learn more about Next.js, take a look at the following resources:
+
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
